@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GSAP Combos</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="nav">
+  <h1>GSAP<span>combos</span></h1>
+  <nav>
+    <a href="index.html">← module playground</a>
+    <a href="#combo1">1 · ScrollTrigger + SplitText</a>
+    <a href="#combo2">2 · Observer + ScrollTrigger</a>
+    <a href="#combo3">3 · Draggable + Inertia + Flip</a>
+    <a href="#combo4">4 · ScrollTrigger + MotionPath + DrawSVG</a>
+    <a href="#combo5">5 · ScrollTrigger + Flip</a>
+  </nav>
+</aside>
+
+<main>
+  <!-- 1 -->
+  <section id="combo1">
+    <span class="combo-tag">ScrollTrigger + SplitText</span>
+    <h2>Scroll-scrubbed text reveal</h2>
+    <p>Scroll slowly — each character is scrubbed into place tied to scroll position.</p>
+    <p class="split-target" id="c1-text">Characters assemble as you scroll down the page.</p>
+  </section>
+
+  <!-- 2 -->
+  <section id="combo2">
+    <span class="combo-tag">Observer + ScrollTrigger</span>
+    <h2>Full-screen section slider</h2>
+    <p>Wheel, swipe, or drag <em>over the panel</em> to snap between slides.</p>
+    <div class="slider" id="slider">
+      <div class="slide">01</div>
+      <div class="slide">02</div>
+      <div class="slide">03</div>
+      <div class="slide">04<span class="slide-hint">scroll / swipe over me</span></div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section id="combo3">
+    <span class="combo-tag">Draggable + Inertia + Flip</span>
+    <h2>Throw-to-reorder cards</h2>
+    <p>Drag a card over another — Flip slides the rest into place. Release: Inertia glides it home.</p>
+    <div class="reorder" id="reorder">
+      <div class="card">1</div>
+      <div class="card">2</div>
+      <div class="card">3</div>
+      <div class="card">4</div>
+      <div class="card">5</div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="combo4">
+    <span class="combo-tag">ScrollTrigger + MotionPath + DrawSVG</span>
+    <h2>Draw a path, travel along it</h2>
+    <p>The line draws itself and the dot rides it — both scrubbed by scroll.</p>
+    <svg viewBox="0 0 500 200" class="c4-svg">
+      <path id="c4-path" d="M20,100 C120,-20 200,220 280,100 S440,20 480,120"
+        fill="none" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round"/>
+      <circle id="c4-dot" r="9"/>
+    </svg>
+  </section>
+
+  <!-- 5 -->
+  <section id="combo5">
+    <span class="combo-tag">ScrollTrigger + Flip</span>
+    <h2>Pinned expand-to-fullscreen</h2>
+    <p>The section pins and the card FLIPs to fill the screen. Keep scrolling to release.</p>
+    <div class="c5-wrap">
+      <div class="c5-hero" id="c5-hero">HERO</div>
+      <p class="c5-note">Scroll down to trigger →</p>
+    </div>
+  </section>
+
+  <section style="min-height:40vh"></section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Draggable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/InertiaPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Observer.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+<script src="combos.js"></script>
+</body>
+</html>

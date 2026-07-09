@@ -62,3 +62,33 @@ button:hover{filter:brightness(1.1)}
 
 /* Text */
 .type-target{font-size:28px;font-weight:700;min-height:1.4em;color:var(--acc2)}
+
+/* ---------- combos.html ---------- */
+.combo-tag{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;
+  color:var(--acc);background:#04211d;padding:4px 10px;border-radius:20px;margin-bottom:10px}
+
+/* Combo 2 — Observer slider */
+.slider{position:relative;height:60vh;overflow:hidden;border-radius:14px;border:1px solid #2a2f3a;
+  cursor:grab;user-select:none}
+.slide{position:absolute;inset:0;display:grid;place-items:center;font-size:80px;font-weight:900;color:#04211d}
+.slide:nth-child(1){background:var(--acc)} .slide:nth-child(2){background:var(--acc2)}
+.slide:nth-child(3){background:#facc15} .slide:nth-child(4){background:#818cf8}
+.slide-hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:13px;color:#04211d99}
+
+/* Combo 3 — drag + flip reorder */
+.reorder{display:flex;gap:14px;flex-wrap:wrap;min-height:120px}
+.card{width:100px;height:100px;border-radius:12px;display:grid;place-items:center;font-weight:800;
+  font-size:26px;color:#04211d;cursor:grab;touch-action:none}
+.card:nth-child(4n+1){background:var(--acc)} .card:nth-child(4n+2){background:var(--acc2)}
+.card:nth-child(4n+3){background:#facc15} .card:nth-child(4n){background:#818cf8}
+
+/* Combo 4 — scroll path */
+.c4-svg{width:100%;max-width:500px;height:auto}
+#c4-dot{fill:#fff}
+
+/* Combo 5 — flip pin */
+.c5-wrap{display:flex;gap:16px;align-items:center}
+.c5-hero{width:220px;height:150px;background:var(--acc);border-radius:14px;display:grid;
+  place-items:center;font-weight:800;color:#04211d;overflow:hidden}
+.c5-hero.full{position:fixed;inset:0;width:100vw;height:100vh;z-index:50;border-radius:0;font-size:60px}
+.c5-note{color:var(--mut)}
