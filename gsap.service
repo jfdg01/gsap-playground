@@ -1,0 +1,16 @@
+[Unit]
+Description=GSAP playground - sitio estatico
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# ajusta WorkingDirectory si clonas en otra ruta o usuario
+WorkingDirectory=/home/ubuntu/gsap
+# sitio estatico: http.server basta. 8001 porque wallapop ya usa 8000 en el VPS.
+ExecStart=/usr/bin/python3 -m http.server 8001 --bind 127.0.0.1
+Restart=on-failure
+RestartSec=3
+User=ubuntu
+
+[Install]
+WantedBy=multi-user.target
