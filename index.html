@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GSAP Playground</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="nav">
+  <h1>GSAP<span>playground</span></h1>
+  <nav>
+    <a href="#core">1 · Core (tween/timeline)</a>
+    <a href="#scrolltrigger">2 · ScrollTrigger</a>
+    <a href="#splittext">3 · SplitText</a>
+    <a href="#draggable">4 · Draggable + Inertia</a>
+    <a href="#flip">5 · Flip</a>
+    <a href="#motionpath">6 · MotionPath</a>
+    <a href="#scrollto">7 · ScrollTo</a>
+    <a href="#observer">8 · Observer</a>
+    <a href="#drawsvg">9 · DrawSVG</a>
+    <a href="#morphsvg">10 · MorphSVG</a>
+    <a href="#text">11 · TextPlugin</a>
+  </nav>
+</aside>
+
+<main>
+  <!-- 1. CORE -->
+  <section id="core">
+    <h2>1 · Core — Tweens &amp; Timelines</h2>
+    <p>The heart of GSAP. Everything else builds on <code>gsap.to / from / timeline</code>.</p>
+    <div class="stage">
+      <div class="box" id="core-box">to</div>
+      <div class="box alt" id="core-box2">timeline</div>
+    </div>
+    <div class="controls">
+      <button data-core="to">gsap.to</button>
+      <button data-core="from">gsap.from</button>
+      <button data-core="timeline">timeline</button>
+      <button data-core="stagger">stagger</button>
+    </div>
+  </section>
+
+  <!-- 2. SCROLLTRIGGER -->
+  <section id="scrolltrigger">
+    <h2>2 · ScrollTrigger</h2>
+    <p>Scroll to reveal. Each card animates in when it enters the viewport; the bar below is scrubbed.</p>
+    <div class="st-progress"><div class="st-bar" id="st-bar"></div></div>
+    <div class="st-grid">
+      <div class="st-card">reveal</div>
+      <div class="st-card">reveal</div>
+      <div class="st-card">reveal</div>
+      <div class="st-card">reveal</div>
+      <div class="st-card">reveal</div>
+      <div class="st-card">reveal</div>
+    </div>
+  </section>
+
+  <!-- 3. SPLITTEXT -->
+  <section id="splittext">
+    <h2>3 · SplitText</h2>
+    <p>Split into chars/words for per-letter animation (a former premium plugin, now free).</p>
+    <p class="split-target" id="split-target">Animate every single character.</p>
+    <div class="controls"><button id="split-run">Replay</button></div>
+  </section>
+
+  <!-- 4. DRAGGABLE -->
+  <section id="draggable">
+    <h2>4 · Draggable + Inertia</h2>
+    <p>Throw the puck — InertiaPlugin gives it momentum and snaps it back inside bounds.</p>
+    <div class="drag-bounds" id="drag-bounds">
+      <div class="puck" id="puck">drag<br>me</div>
+    </div>
+  </section>
+
+  <!-- 5. FLIP -->
+  <section id="flip">
+    <h2>5 · Flip</h2>
+    <p>Record state, change the DOM/layout freely, then FLIP animates the difference.</p>
+    <div class="flip-grid" id="flip-grid">
+      <div class="flip-item">A</div>
+      <div class="flip-item">B</div>
+      <div class="flip-item">C</div>
+      <div class="flip-item">D</div>
+    </div>
+    <div class="controls"><button id="flip-toggle">Toggle layout</button></div>
+  </section>
+
+  <!-- 6. MOTIONPATH -->
+  <section id="motionpath">
+    <h2>6 · MotionPath</h2>
+    <p>Animate an element along an SVG path, auto-rotating to follow the curve.</p>
+    <div class="stage">
+      <svg viewBox="0 0 400 200" class="mp-svg">
+        <path id="mp-path" d="M10,100 C100,10 300,190 390,100" fill="none" stroke="#444" stroke-dasharray="4 4"/>
+      </svg>
+      <div class="rocket" id="rocket">🚀</div>
+    </div>
+    <div class="controls"><button id="mp-run">Launch</button></div>
+  </section>
+
+  <!-- 7. SCROLLTO -->
+  <section id="scrollto">
+    <h2>7 · ScrollTo</h2>
+    <p>Smoothly scroll the page to a target.</p>
+    <div class="controls">
+      <button data-scrollto="#core">↑ Top (Core)</button>
+      <button data-scrollto="#text">↓ Bottom (TextPlugin)</button>
+    </div>
+  </section>
+
+  <!-- 8. OBSERVER -->
+  <section id="observer">
+    <h2>8 · Observer</h2>
+    <p>Unified wheel / touch / pointer events. Drag or scroll <em>over the pad</em> to nudge the dot.</p>
+    <div class="observer-pad" id="observer-pad">
+      <div class="observer-dot" id="observer-dot"></div>
+    </div>
+  </section>
+
+  <!-- 9. DRAWSVG -->
+  <section id="drawsvg">
+    <h2>9 · DrawSVG</h2>
+    <p>Animate SVG stroke length — draw and undraw lines (former premium plugin, now free).</p>
+    <div class="stage">
+      <svg viewBox="0 0 300 120" class="draw-svg">
+        <path id="draw-path" d="M10,60 Q75,10 150,60 T290,60" fill="none" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="controls"><button id="draw-run">Draw</button></div>
+  </section>
+
+  <!-- 10. MORPHSVG -->
+  <section id="morphsvg">
+    <h2>10 · MorphSVG</h2>
+    <p>Morph one SVG shape into another, even with different point counts.</p>
+    <div class="stage">
+      <svg viewBox="0 0 200 200" class="morph-svg">
+        <path id="morph" d="M100,20 L180,180 L20,180 Z" fill="#f472b6"/>
+        <path id="morph-end" d="M100,100 m-80,0 a80,80 0 1,0 160,0 a80,80 0 1,0 -160,0" fill="none" style="display:none"/>
+      </svg>
+    </div>
+    <div class="controls"><button id="morph-run">Morph</button></div>
+  </section>
+
+  <!-- 11. TEXTPLUGIN -->
+  <section id="text">
+    <h2>11 · TextPlugin</h2>
+    <p>Typewriter-style text replacement.</p>
+    <p class="type-target" id="type-target">Click to type…</p>
+    <div class="controls"><button id="type-run">Type</button></div>
+  </section>
+</main>
+
+<!-- GSAP 3.13 — all plugins free -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Draggable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/InertiaPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Observer.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/TextPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MorphSVGPlugin.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
