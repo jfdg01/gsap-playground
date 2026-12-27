@@ -57,20 +57,13 @@ disco en cada request) y se **revierte tras la foto**:
 
 Sigue siendo validación real (mismo CSS/markup/flujo), solo se fuerza el estado que un tap daría.
 
-## Flujo de trabajo (obligatorio)
+## Flujo de trabajo
 
-> **NUNCA trabajar sobre `main`. SIEMPRE crear rama ANTES de cualquier cambio.**
+`main` es siempre desplegable y es lo que corre el VPS. Despliega con `./deploy.sh` después del
+push a `main`.
 
-1. **Arrancar de `main` limpio.** Si `git status` no está limpio, **PARAR y avisar al usuario**.
-   Si está limpio: `git checkout main && git pull`.
-2. **Rama propia:** `git checkout -b feat/<lo-que-sea>`.
-3. **Cambios + commits iterativos** en la rama.
-4. **Cerrar sobre `main`:** 1 commit → merge fast-forward; varios → squash a uno. Push y borrar rama.
-
-`main` es siempre desplegable y es lo que corre el VPS. Desplegar tras cerrar: `./deploy.sh`.
-
-> **`fc` = "full cycle":** ejecuta el ciclo entero de una (rama → commits → cerrar sobre `main`
-> → push + borrar rama → `./deploy.sh`), sin ir preguntando entre pasos.
+> **`fc` = "full cycle":** haz el cambio con la skill `flujo-git`, hasta el push a `main`, y despliega
+> con `./deploy.sh`, sin preguntar entre pasos. Un Ask para y espera el approved.
 
 ## Estilo
 
